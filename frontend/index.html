@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chikwawa Water Deserts</title>
+  <!-- For the live demo, download these two files into /frontend/lib/ and point here,
+       so the app still works if the lab internet is down. -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="panel">
+    <header>
+      <h1>Chikwawa water deserts</h1>
+      <p class="lede">Which villages are beyond walking distance of a working borehole, and where should the next one go?</p>
+    </header>
+
+    <section class="controls" aria-label="Analysis settings">
+      <label for="ta">Traditional Authority</label>
+      <select id="ta">
+        <option value="">All of Chikwawa</option>
+      </select>
+
+      <label for="radius">Walking distance: <output id="radiusOut">500 m</output></label>
+      <input type="range" id="radius" min="250" max="1000" step="50" value="500">
+
+      <fieldset>
+        <legend>Map layers</legend>
+        <label class="check"><input type="checkbox" id="lyrPoints" checked><span class="swatch sw-point"></span>Boreholes (hollow = broken)</label>
+        <label class="check"><input type="checkbox" id="lyrCoverage" checked><span class="swatch sw-cover"></span>Served area</label>
+        <label class="check"><input type="checkbox" id="lyrDeserts" checked><span class="swatch sw-desert"></span>Water deserts</label>
+      </fieldset>
+
+      <button id="run" type="button">Run analysis</button>
+      <p id="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="results" aria-label="Results">
+      <dl class="stats" id="stats" hidden>
+        <div><dt>Area served</dt><dd id="stServed">-</dd></div>
+        <div><dt>Villages unserved</dt><dd id="stVillages">-</dd></div>
+        <div><dt>Buildings unserved</dt><dd id="stPeople">-</dd></div>
+      </dl>
+
+      <h2 id="priorityHead" hidden>Drill here first</h2>
+      <label for="rank" id="rankLabel" hidden>Rank unserved settlements by</label>
+      <select id="rank" hidden>
+        <option value="buildings">Most buildings</option>
+        <option value="distance">Furthest from a borehole</option>
+      </select>
+      <div class="table-wrap">
+        <table id="priority" hidden>
+          <thead>
+            <tr><th scope="col">Village</th><th scope="col">TA</th><th scope="col" class="num">Buildings</th><th scope="col" class="num">To borehole</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint">Settlements are GRID3 building-cluster polygons (no village names exist in that dataset). Click anywhere on the map to see the distance to the nearest working borehole.</p>
+    </section>
+  </aside>
+
+  <main id="map" aria-label="Map of boreholes, served areas and water deserts"></main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
